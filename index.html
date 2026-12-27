@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="description" content="Ôn thi cuối kì tự luận môn Cơ sở Toán trong Công nghệ Thông tin — 9 chặng Phương án C, giải thích từ gốc, bảng đen tương tác và cẩm nang Casio." />
+  <title>Ôn Thi Cuối Kì — Cơ Sở Toán Trong CNTT</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <link rel="stylesheet" href="styles.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="window.triggerMathRender && window.triggerMathRender()"></script>
+</head>
+<body>
+  <!-- Sticky Top Header -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-badge" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <rect x="3" y="3" width="18" height="18" rx="3"></rect>
+            <path d="M8 9h8M8 15h5"></path>
+          </svg>
+        </span>
+        <div class="brand-text">
+          <div class="brand-title">Cơ Sở Toán CNTT</div>
+          <div class="brand-sub" id="top-progress-text">Phương án C &middot; 0/9 chặng</div>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <button type="button" class="icon-btn" id="btn-casio" aria-label="Mở cẩm nang bấm Casio">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <rect x="4" y="2" width="16" height="20" rx="2"></rect>
+            <line x1="8" y1="6" x2="16" y2="6"></line>
+            <line x1="8" y1="11" x2="8.01" y2="11"></line>
+            <line x1="12" y1="11" x2="12.01" y2="11"></line>
+            <line x1="16" y1="11" x2="16.01" y2="11"></line>
+            <line x1="8" y1="15" x2="8.01" y2="15"></line>
+            <line x1="12" y1="15" x2="12.01" y2="15"></line>
+            <line x1="16" y1="15" x2="16.01" y2="15"></line>
+          </svg>
+          <span class="btn-label">Casio</span>
+        </button>
+
+        <button type="button" class="icon-btn" id="btn-theme" aria-label="Đổi chế độ Sáng hoặc Tối">
+          <svg id="theme-icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg id="theme-icon-moon" class="hidden" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+
+        <button type="button" class="icon-btn primary-outline" id="btn-menu" aria-label="Mở mục lục 9 chặng">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+          <span class="btn-label">Mục lục</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Horizontal Stage Pill Navigation -->
+    <nav class="stage-strip" id="stage-strip" aria-label="Danh sách 9 chặng ôn thi"></nav>
+  </header>
+
+  <!-- Main Stage Content -->
+  <main class="container" id="app-main"></main>
+
+  <!-- Sticky Mobile Bottom Bar -->
+  <footer class="bottom-nav" aria-label="Điều hướng giữa các chặng">
+    <div class="bottom-nav-inner">
+      <button type="button" class="nav-foot-btn" id="btn-prev-stage">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+          <path d="M15 18l-6-6 6-6"></path>
+        </svg>
+        <span>Chặng trước</span>
+      </button>
+
+      <button type="button" class="nav-foot-btn center" id="btn-foot-menu">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+          <rect x="3" y="3" width="7" height="7"></rect>
+          <rect x="14" y="3" width="7" height="7"></rect>
+          <rect x="14" y="14" width="7" height="7"></rect>
+          <rect x="3" y="14" width="7" height="7"></rect>
+        </svg>
+        <span id="foot-progress-label">0/9 xong</span>
+      </button>
+
+      <button type="button" class="nav-foot-btn primary" id="btn-next-stage">
+        <span>Chặng sau</span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+          <path d="M9 18l6-6-6-6"></path>
+        </svg>
+      </button>
+    </div>
+  </footer>
+
+  <!-- Backdrop -->
+  <div class="drawer-backdrop hidden" id="drawer-backdrop"></div>
+
+  <!-- Slide-over Drawer: Mục lục & Tiến độ -->
+  <aside class="drawer hidden" id="drawer-menu" role="dialog" aria-modal="true" aria-label="Mục lục và tiến độ 9 chặng">
+    <div class="drawer-head">
+      <div>
+        <p class="eyebrow">Lộ trình Phương án C &middot; 4 tiếng</p>
+        <h2>Mục lục &amp; Tiến độ ôn thi</h2>
+      </div>
+      <button type="button" class="icon-btn" id="close-menu" aria-label="Đóng mục lục">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+    <div class="drawer-body" id="drawer-menu-body"></div>
+  </aside>
+
+  <!-- Slide-over Drawer: Cẩm nang Casio -->
+  <aside class="drawer hidden" id="drawer-casio" role="dialog" aria-modal="true" aria-label="Cẩm nang bấm máy tính Casio">
+    <div class="drawer-head">
+      <div>
+        <p class="eyebrow">Hỗ trợ phòng thi tự luận</p>
+        <h2>Cẩm nang Casio fx-580VN X / 570VN PLUS</h2>
+      </div>
+      <button type="button" class="icon-btn" id="close-casio" aria-label="Đóng cẩm nang Casio">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+    <div class="drawer-body" id="drawer-casio-body"></div>
+  </aside>
+
+  <!-- App Data & Logic -->
+  <script src="data/stages-part1.js"></script>
+  <script src="data/stages-part2.js"></script>
+  <script src="data/stages-part3.js"></script>
+  <script src="data/final-exam.js"></script>
+  <script src="labs.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
